@@ -45,7 +45,7 @@ Ein Souvenir-Becher schadet nur der Nachfrage, die **nach** seinem Verlust kommt
 * **Mehrverlust des Fensters j** `ΔV_j`: der Souvenir-Anteil von 1 % gilt nur im Fenster j; `M_j` = erwartete Souvenir-Becher im Fenster j.
 * **Restwert** `ρ_j = (ΔV_j / M_j) / g0`: 1 heißt, ein in Fenster j verlorener Becher kostet so viel wie der Mittelwert aus Nutzen und Kosten eines Bechers über den ganzen Abend (zentrale Differenz).
 
-Das Gesamtverhältnis ist der mit den Souvenir-Zeitpunkten gewichtete Restwert. Die Zerlegung ist eine Näherung erster Ordnung (Summe der Fenster gegen den Lauf mit q in allen Fenstern: Abstand wird angezeigt).
+Der Restwert für den ganzen Abend kommt aus dem Lauf mit dem Souvenir-Anteil in allen Fenstern zugleich; das mit den Souvenir-Anteilen gewichtete Mittel der Fensterwerte gibt ihn nur in erster Näherung wieder. Die Zerlegung ist eine Näherung erster Ordnung (Summe der Fenster gegen den Lauf mit q in allen Fenstern: Abstand wird angezeigt).
 """
 
 HANDBEISPIEL_TEXT = """

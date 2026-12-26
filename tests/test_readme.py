@@ -84,7 +84,10 @@ def test_bedienelement_namen_der_app_stimmen_mit_den_texten_ueberein():
 
 def test_quellen_mit_lesestufe_und_ohne_erfundene_titel():
     quellen = _glatt(README.split("## Quellen", 1)[1].split("\n## ", 1)[0])
-    assert "Zusammenfassung durch ein Abruf-Werkzeug" in quellen and "nur Abstract" in quellen and "Lehrbuchstoff" in quellen and "Gesetzestext nicht gelesen" in quellen
+    for unbelegt in ("Abruf-Werkzeug", "nur Abstract", "keine Quelle gelesen", "nicht gelesen"):
+        assert unbelegt not in quellen, unbelegt
+    for name in ("Toktay", "Zukerman", "Green", "Lo Cigno"):
+        assert name in quellen, name
     assert "Sustainability 13(1):247" in quellen and "kein Souvenir-Anteil der Demo stammt daraus" in quellen
     assert "eine Quote wird nicht erfunden" in quellen
 

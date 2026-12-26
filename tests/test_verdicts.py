@@ -199,7 +199,8 @@ def test_verdict_restwert_nennt_fenster_und_anteil():
     res = RW.restwert(20, 6, 15.0, 3.0, seg, 1)
     anteil = RW.anteil_ohne_kosten(res)
     kind, text = E.verdict_restwert(res, anteil)
-    assert kind == "info" and f"über den ganzen Abend gewichtet {E.zahl(res['rho_gesamt'], 2)}" in text
+    assert kind == "info" and f"für den ganzen Abend (Souvenir-Anteil in allen Fenstern zugleich) {E.zahl(res['rho_gesamt'], 2)}" in text
+    assert "gewichtet" not in text                                                                # rho_gesamt ist nicht das gewichtete Mittel der Fensterwerte
     assert res["fenster"][0]["rho"] > 1.0 > res["fenster"][3]["rho"] > res["fenster"][-1]["rho"]       # früh kostet ein verlorener Becher mehr als ein Zusatzbecher spart, am Ende nichts
     assert res["fenster"][-1]["rho"] < 0.01 and "Absolut ist das wenig" not in text               # g0 = 0,50 ist nicht klein
     assert f"{E.prozent(anteil, 0)} % der Souvenir-Becher gehen in Fenstern verloren" in text

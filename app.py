@@ -324,7 +324,7 @@ def _tab_souvenir():
         st.dataframe([{"Fenster (Minuten)": f"{z(r['von'], 0)} bis {z(r['bis'], 0)}", "Souvenir-Becher M": z(r["M"], 4), "Mehrverlust ΔV": z(r["dV"], 5), "Restwert ρ": z(r["rho"], 3), "Anteil der Souvenir-Becher": f"{pz(r['anteil'], 0)} %"}
                       for r in res["fenster"]], hide_index=True, width="stretch")
         st.caption(f"{n_rest} Becher, Souvenir-Anteil {pz(C.Q_FENSTER, 0)} % nur im jeweiligen Fenster. Ein zusätzlicher Becher zu Beginn spart im Mittel {z(res['spart'], 3)} entgangene Ausgaben, einer weniger kostet {z(res['kostet'], 3)}; "
-                   f"Wert eines Zusatzbechers (zentrale Differenz) {z(res['g0'], 3)}. Über den Abend gewichtet: {z(res['rho_gesamt'], 3)}. Additivität erster Ordnung: Die Summe der Fenster weicht vom Lauf mit 1 % in allen Fenstern um {pz(res['additivitaet'])} % ab.")
+                   f"Wert eines Zusatzbechers (zentrale Differenz) {z(res['g0'], 3)}. Restwert für den ganzen Abend (Souvenir-Anteil in allen Fenstern zugleich): {z(res['rho_gesamt'], 3)}. Additivität erster Ordnung: Die Summe der Fenster weicht vom Lauf mit 1 % in allen Fenstern um {pz(res['additivitaet'])} % ab.")
     with st.expander("Handbeispiel: zwei Becher von Hand (die „Hälfte“ im Kleinen)"):
         st.markdown(T.HANDBEISPIEL_TEXT)
         hb = HB.beispiel("1/10")

@@ -347,7 +347,7 @@ def verdict_restwert(res: dict, anteil_frei: float | None) -> tuple[str, str]:
     f = res["fenster"]
     frueh = f[0]["rho"]
     text = (f"Wert je verlorenem Becher geteilt durch den Wert eines Zusatzbechers: im ersten Fenster ({zahl(f[0]['von'], 0)} bis {zahl(f[0]['bis'], 0)} min) {zahl(frueh, 2)}, "
-            f"im letzten Fenster {zahl(f[-1]['rho'], 2)}; über den ganzen Abend gewichtet {zahl(res['rho_gesamt'], 2)}.")
+            f"im letzten Fenster {zahl(f[-1]['rho'], 2)}; für den ganzen Abend (Souvenir-Anteil in allen Fenstern zugleich) {zahl(res['rho_gesamt'], 2)}.")
     if anteil_frei is not None:
         text += f" {prozent(anteil_frei, 0)} % der Souvenir-Becher gehen in Fenstern verloren, in denen ein Becher weniger als 1 % eines Zusatzbechers kostet."
     if res["g0"] < 0.01:

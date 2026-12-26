@@ -230,6 +230,7 @@ def test_restwert_fenster_des_standardabends():
     assert [round(100 * f["anteil"]) for f in res["fenster"]] == [5, 9, 17, 22, 22, 15, 10]
     assert (round(res["g0"], 3), round(res["spart"], 3), round(res["kostet"], 3)) == (0.502, 0.434, 0.570)
     assert round(res["rho_gesamt"], 3) == 0.531 and round(100 * res["additivitaet"], 1) == 4.1
+    assert round(sum(f["rho"] * f["anteil"] for f in res["fenster"]), 3) == 0.508                 # gewichtetes Mittel der Fensterwerte, nicht rho_gesamt
     assert round(100 * RW.anteil_ohne_kosten(res)) == 25
 
 
